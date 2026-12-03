@@ -467,6 +467,9 @@ export class TranscriptionReturnOptions extends jspb.Message {
   getReturnEndOfSpeechCandidate(): boolean;
   setReturnEndOfSpeechCandidate(value: boolean): TranscriptionReturnOptions;
 
+  getReturnTurnDecisions(): boolean;
+  setReturnTurnDecisions(value: boolean): TranscriptionReturnOptions;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): TranscriptionReturnOptions.AsObject;
   static toObject(includeInstance: boolean, msg: TranscriptionReturnOptions): TranscriptionReturnOptions.AsObject;
@@ -486,6 +489,7 @@ export namespace TranscriptionReturnOptions {
     returnAlternativeWordsNr: number;
     returnWordTiming: boolean;
     returnEndOfSpeechCandidate: boolean;
+    returnTurnDecisions: boolean;
   };
 }
 
@@ -786,6 +790,11 @@ export class TranscribeStreamResponse extends jspb.Message {
   getEndOfSpeechCandidate(): boolean;
   setEndOfSpeechCandidate(value: boolean): TranscribeStreamResponse;
 
+  getTurnDecision(): TurnDecision | undefined;
+  setTurnDecision(value?: TurnDecision): TranscribeStreamResponse;
+  hasTurnDecision(): boolean;
+  clearTurnDecision(): TranscribeStreamResponse;
+
   getConfig(): TranscribeRequestConfig | undefined;
   setConfig(value?: TranscribeRequestConfig): TranscribeStreamResponse;
   hasConfig(): boolean;
@@ -811,12 +820,87 @@ export namespace TranscribeStreamResponse {
     utteranceStart: boolean;
     audioUuid: string;
     endOfSpeechCandidate: boolean;
+    turnDecision?: TurnDecision.AsObject;
     config?: TranscribeRequestConfig.AsObject;
   };
 
   export enum OneofConfigCase {
     ONEOF_CONFIG_NOT_SET = 0,
     CONFIG = 8,
+  }
+}
+
+export class TurnDecision extends jspb.Message {
+  constructor();
+  constructor(opt_data?: TurnDecision.AsObject);
+  getOutcome(): TurnDecision.Outcome;
+  setOutcome(value: TurnDecision.Outcome): TurnDecision;
+
+  getTurnDetector(): TurnDecision.TurnDetector;
+  setTurnDetector(value: TurnDecision.TurnDetector): TurnDecision;
+
+  getEndOfTurnProbability(): number;
+  setEndOfTurnProbability(value: number): TurnDecision;
+  hasEndOfTurnProbability(): boolean;
+  clearEndOfTurnProbability(): TurnDecision;
+
+  getEndOfTurnProbabilityThreshold(): number;
+  setEndOfTurnProbabilityThreshold(value: number): TurnDecision;
+  hasEndOfTurnProbabilityThreshold(): boolean;
+  clearEndOfTurnProbabilityThreshold(): TurnDecision;
+
+  getSilenceSeconds(): number;
+  setSilenceSeconds(value: number): TurnDecision;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): TurnDecision.AsObject;
+  static toObject(includeInstance: boolean, msg: TurnDecision): TurnDecision.AsObject;
+  static serializeBinaryToWriter(message: TurnDecision, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): TurnDecision;
+  static deserializeBinaryFromReader(message: TurnDecision, reader: jspb.BinaryReader): TurnDecision;
+}
+
+export namespace TurnDecision {
+  export type AsObject = {
+    outcome: TurnDecision.Outcome;
+    turnDetector: TurnDecision.TurnDetector;
+    endOfTurnProbability?: number;
+    endOfTurnProbabilityThreshold?: number;
+    silenceSeconds: number;
+  };
+
+  export enum Outcome {
+    OUTCOME_UNSPECIFIED = 0,
+    OUTCOME_NOT_FINISHED = 1,
+    OUTCOME_NO_VERDICT = 2,
+    OUTCOME_DICTATION_GUARD = 3,
+    OUTCOME_HOLD_UNCERTAIN = 4,
+    OUTCOME_HOLD_MIN_DELAY = 5,
+    OUTCOME_FINISHED = 6,
+    OUTCOME_HOLD_ELAPSED = 7,
+    OUTCOME_SILENCE_LIMIT = 8,
+    OUTCOME_END_OF_SPEECH = 9,
+    OUTCOME_MAX_UTTERANCE_DURATION = 10,
+    OUTCOME_END_OF_STREAM = 11,
+  }
+
+  export enum TurnDetector {
+    TURN_DETECTOR_UNSPECIFIED = 0,
+    TURN_DETECTOR_CHAT_LLM = 1,
+    TURN_DETECTOR_END_OF_UTTERANCE_LLM = 2,
+    TURN_DETECTOR_ONDEWO_DE = 3,
+    TURN_DETECTOR_ONDEWO_DE_FUSION = 4,
+    TURN_DETECTOR_PIPECAT_SMART_TURN = 5,
+  }
+
+  export enum EndOfTurnProbabilityCase {
+    _END_OF_TURN_PROBABILITY_NOT_SET = 0,
+    END_OF_TURN_PROBABILITY = 3,
+  }
+
+  export enum EndOfTurnProbabilityThresholdCase {
+    _END_OF_TURN_PROBABILITY_THRESHOLD_NOT_SET = 0,
+    END_OF_TURN_PROBABILITY_THRESHOLD = 4,
   }
 }
 
